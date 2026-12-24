@@ -1,7 +1,7 @@
 import React from 'react';
 import {
-  FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp, FaTiktok, FaPhone,
-  FaEnvelope, FaArrowRight
+  FaFacebookF, FaInstagram, FaWhatsapp, FaTiktok, FaPhone,
+  FaEnvelope
 } from 'react-icons/fa';
 import logo from '../assets/logo.png'
 import { IoLocationSharp } from "react-icons/io5";
@@ -12,11 +12,11 @@ const Footer = () => {
       {/* Structural Background Pattern */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '40px 40px' }}></div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 mb-20">
+      <div className="relative z-10 mx-auto max-w-[1600px] px-5 md:px-8 xl:px-12">
+        <div className="mb-16 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
 
           {/* Identity Column */}
-          <div className="lg:col-span-2 space-y-8">
+          <div className="space-y-6 md:col-span-2 lg:col-span-3">
             <div className="flex items-center gap-3">
               <div className="bg-white p-3 rounded-2xl shadow-xl">
                 <img src={logo} alt="Homebizz Logo" className="h-10 w-auto" />
@@ -27,7 +27,7 @@ const Footer = () => {
               </div>
             </div>
             <p className="text-slate-400 text-sm leading-relaxed max-w-sm font-medium">
-              Delivering structural excellence and visionary architectural designs right to your project — reliable, innovative, and engineered for the future.
+              Homebizz brings design, engineering, construction, and renovation together to help clients move from an idea to a finished space.
             </p>
             <div className="flex gap-4">
               {[
@@ -44,55 +44,87 @@ const Footer = () => {
           </div>
 
           {/* Middle Columns */}
-          <div>
+          <div className="lg:col-span-2">
             <h3 className="text-sm font-black uppercase tracking-[0.2em] mb-8 text-cyan-500 italic">Explore</h3>
             <ul className="space-y-4 text-sm font-bold text-slate-400">
-              {['Home', 'About', 'Services', 'Team', 'Contact'].map((link) => (
-                <li key={link}>
-                  <a href={`#${link.toLowerCase()}`} className="hover:text-white transition-colors flex items-center group">
+              {[
+                ['Home', '/'],
+                ['About', '/#about'],
+                ['Services', '/#ourservices'],
+                ['Projects', '/#projects'],
+                ['Team', '/#Team'],
+                ['Contact', '/#contact']
+              ].map(([label, href]) => (
+                <li key={label}>
+                  <a href={href} className="hover:text-white transition-colors flex items-center group">
                     <span className="w-0 group-hover:w-3 h-px bg-cyan-500 mr-0 group-hover:mr-2 transition-all duration-300"></span>
-                    {link}
+                    {label}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div>
+          <div className="lg:col-span-2">
             <h3 className="text-sm font-black uppercase tracking-[0.2em] mb-8 text-cyan-500 italic">Specialties</h3>
-            <ul className="space-y-4 text-sm font-bold text-slate-400">
-              {['Build & Design', 'Renovation', 'Interior Design', 'Master Planning'].map((service) => (
-                <li key={service} className="hover:text-white transition-colors cursor-default">{service}</li>
+            <ul className="space-y-4 text-sm font-medium text-slate-400">
+              {['Design and build', 'Renovation and repair', 'Interior design', 'Architectural and structural design'].map((service) => (
+                <li key={service}>
+                  <a href="/#ourservices" className="transition-colors hover:text-white">{service}</a>
+                </li>
               ))}
             </ul>
           </div>
 
           {/* Contact Column */}
-          <div className="space-y-8">
-            <h3 className="text-sm font-black uppercase tracking-[0.2em] text-cyan-500 italic">Connect</h3>
-            <div className="space-y-6">
+          <div className="space-y-6 lg:col-span-2">
+            <h3 className="text-sm font-black uppercase tracking-[0.2em] text-cyan-500 italic">Contact</h3>
+            <div className="space-y-5">
               <div className="flex items-start gap-4">
                 <IoLocationSharp className="text-cyan-500 text-xl mt-0.5" />
-                <div className="text-slate-400 text-sm font-medium">Balkumari,<br />Kathmandu, Nepal</div>
+                <a href="https://maps.google.com/?q=27.672000,85.344944" target="_blank" rel="noopener noreferrer" className="text-slate-400 text-sm font-medium transition-colors hover:text-white">
+                  Balkumari,<br />Kathmandu, Nepal
+                </a>
               </div>
               <div className="flex items-start gap-4">
                 <FaPhone className="text-cyan-500 text-lg mt-0.5" />
-                <div className="text-slate-400 text-sm font-medium">9709848068<br />9861281739</div>
+                <div className="flex flex-col gap-1 text-slate-400 text-sm font-medium">
+                  <a href="tel:+9779709848068" className="transition-colors hover:text-white">+977 9709848068</a>
+                  <a href="tel:+9779861281739" className="transition-colors hover:text-white">+977 9861281739</a>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <FaEnvelope className="mt-0.5 text-cyan-500" />
+                <a href="mailto:homebizzeng@gmail.com" className="break-all text-sm font-medium text-slate-400 transition-colors hover:text-white">
+                  homebizzeng@gmail.com
+                </a>
               </div>
             </div>
+          </div>
 
-            <div className="pt-4">
-              <h4 className="text-[10px] uppercase font-black tracking-widest text-slate-500 mb-4">Newsletter</h4>
-              <form className="relative">
-                <input
-                  type="email"
-                  placeholder="Engineering insights..."
-                  className="w-full bg-slate-800 border-none rounded-2xl py-3 px-5 text-sm focus:ring-2 focus:ring-cyan-500 outline-none text-white placeholder-slate-600"
-                />
-                <button className="absolute right-1 top-1 bottom-1 bg-cyan-600 hover:bg-cyan-500 px-4 rounded-xl transition-all">
-                  <FaArrowRight className="text-xs" />
-                </button>
-              </form>
+          <div className="md:col-span-2 lg:col-span-3">
+            <div className="mb-4 flex items-center justify-between gap-4">
+              <div>
+                <h3 className="text-sm font-black uppercase tracking-[0.2em] text-cyan-500 italic">Find us</h3>
+                <p className="mt-2 text-sm text-slate-400">Balkumari, Kathmandu, Nepal</p>
+              </div>
+              <a
+                href="https://maps.google.com/?q=27.672000,85.344944"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 text-xs font-semibold text-cyan-400 transition-colors hover:text-white"
+              >
+                Open map →
+              </a>
+            </div>
+            <div className="h-52 overflow-hidden border border-slate-700 bg-slate-800">
+              <iframe
+                title="Homebizz Engineering office map"
+                src="https://www.google.com/maps?q=27.672000,85.344944&hl=en&z=15&output=embed"
+                className="h-full w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
             </div>
           </div>
 

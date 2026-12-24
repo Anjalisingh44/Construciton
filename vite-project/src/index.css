@@ -2,6 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+  }
+
+  body {
+    color: #17212b;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+  }
+}
+
+@layer components {
+  #about,
+  #ourservices,
+  #workingmethod,
+  #projects,
+  #Team,
+  #contact,
+  #faq {
+    scroll-margin-top: 110px;
+    padding-block: clamp(4rem, 6vw, 5rem);
+  }
+
+  @media (max-width: 640px) {
+    #about,
+    #ourservices,
+    #workingmethod,
+    #projects,
+    #Team,
+    #contact,
+    #faq {
+      padding-block: 3.5rem;
+    }
+  }
+}
+
 @layer utilities {
   @keyframes kenburns {
     0% {
@@ -51,17 +88,7 @@
   }
 
   .btn-premium {
-    @apply px-6 py-2 rounded-full font-bold transition-all duration-500 transform active:scale-95 relative overflow-hidden flex items-center justify-center gap-2 shadow-sm hover:shadow-xl;
-  }
-
-  .btn-premium::after {
-    content: '';
-    @apply absolute top-0 -left-full w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent;
-    transition: none;
-  }
-
-  .btn-premium:hover::after {
-    animation: shine 0.8s ease-in-out;
+    @apply px-6 py-3 rounded-sm font-semibold transition-colors duration-200 relative overflow-hidden flex items-center justify-center gap-2 shadow-sm hover:shadow-md;
   }
 
   .bg-steel {
@@ -78,7 +105,7 @@
   }
 
   .btn-cyan-elegant:hover {
-    box-shadow: 0 12px 30px -5px rgba(8, 145, 178, 0.4);
+    box-shadow: 0 6px 14px -5px rgba(8, 145, 178, 0.28);
   }
 
   .btn-primary-elegant {

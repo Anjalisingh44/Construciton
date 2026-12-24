@@ -128,7 +128,7 @@ const Portfolio = ({ id: staticId }) => {
 
     return (
         <div className="min-h-screen bg-white pb-20 pt-[120px]">
-            <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+            <div className="mx-auto max-w-[1600px] px-5 md:px-8 xl:px-12">
                 <button
                     onClick={() => navigate('/')}
                     className="flex items-center gap-2 text-slate-500 hover:text-cyan-600 transition-colors uppercase text-[10px] font-black tracking-widest mb-8"

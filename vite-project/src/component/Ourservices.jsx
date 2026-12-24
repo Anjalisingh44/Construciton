@@ -5,10 +5,6 @@ import design from "../assets/D&B.jpeg";
 import interior from '../assets/interior.jpeg';
 import renovation from '../assets/renovation.jpeg';
 import architect from '../assets/renovation.jpeg';
-import contractingThumb from "../assets/build.png";
-import renovationThumb from "../assets/renovationser.png";
-import structuralThumb from "../assets/structure.png";
-import interiorThumb from "../assets/interior_design.png";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -16,7 +12,6 @@ const services = [
   {
     id: "Design",
     title: "Design and Build",
-    thumbnail: contractingThumb,
     description: "Integrated design and construction services for seamless project delivery. We manage everything from initial concept to the final structure.",
     image: design,
     buttonText: "Explore Design & Build",
@@ -24,7 +19,6 @@ const services = [
   {
     id: "renovation",
     title: "Renovation and Repair",
-    thumbnail: renovationThumb,
     description: "Giving new life to existing structures. Our renovation experts handle structural repairs, aesthetic upgrades, and complete modernizations.",
     image: renovation,
     buttonText: "View Renovation Services",
@@ -32,7 +26,6 @@ const services = [
   {
     id: "interior",
     title: "Interior Design",
-    thumbnail: interiorThumb,
     description: "Creating functional and beautiful interior spaces. We specialize in custom finishes, spatial planning, and high-end residential interiors.",
     image: interior,
     buttonText: "See Interior Portfolios",
@@ -40,7 +33,6 @@ const services = [
   {
     id: "architect",
     title: "Architectural and Structural Design",
-    thumbnail: structuralThumb,
     description: "Precision-driven architectural and structural planning that combines aesthetic beauty with engineering integrity.",
     image: architect,
     buttonText: "Architectural Solutions",
@@ -52,42 +44,40 @@ const Ourservices = () => {
   const navigate = useNavigate();
 
   return (
-    <section id="ourservices" className="py-20 md:py-24 bg-white">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-        <div className="text-center mb-16">
-          <h4 className="text-cyan-600 font-bold uppercase tracking-widest mb-3 text-xs">What We Offer</h4>
-          <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-4">Mastering Every Phase of <br /><span className="text-cyan-600">Construction</span></h2>
-          <div className="w-16 h-1 bg-cyan-500 mx-auto rounded-full"></div>
+    <section id="ourservices" className="bg-white">
+      <div className="mx-auto max-w-[1600px] px-5 md:px-8 xl:px-12">
+        <div className="text-center mb-12">
+          <h4 className="text-cyan-700 font-semibold uppercase tracking-[0.16em] mb-3 text-xs">What We Offer</h4>
+          <h2 className="text-3xl md:text-5xl font-semibold text-slate-900 mb-4">One team for every phase of <br /><span className="text-cyan-700">your project.</span></h2>
+          <div className="w-12 h-px bg-cyan-600 mx-auto"></div>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-start">
-          {/* Service Navigation */}
-          <div className="w-full lg:w-1/3 flex flex-col gap-3">
-            {services.map((service) => (
+        <div className="grid gap-8 lg:grid-cols-[minmax(230px,0.34fr)_minmax(0,0.66fr)] lg:gap-10">
+          <div className="grid grid-cols-2 gap-x-5 lg:flex lg:flex-col lg:gap-0 lg:border-y lg:border-slate-200">
+            {services.map((service, index) => (
               <button
                 key={service.id}
+                type="button"
                 onClick={() => setActiveService(service)}
-                className={`group flex items-center gap-4 p-5 rounded-2xl transition-all duration-300 text-left border ${activeService.id === service.id
-                  ? "bg-brand border-brand shadow-xl translate-x-1"
-                  : "bg-white border-slate-100 text-slate-600 hover:border-slate-200"
-                  }`}
+                aria-pressed={activeService.id === service.id}
+                className={`group flex min-h-[76px] items-center justify-between gap-3 border-b py-4 text-left transition-colors lg:min-h-[86px] ${
+                  activeService.id === service.id
+                    ? "border-cyan-700 text-slate-950"
+                    : "border-slate-200 text-slate-600 hover:text-slate-950"
+                }`}
               >
-                <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 border border-slate-100 bg-slate-50">
-                  <img src={service.thumbnail} alt="" className="w-full h-full object-cover" />
-                </div>
-                <div className="flex-grow">
-                  <h3 className={`font-bold text-base ${activeService.id === service.id ? "text-white" : "text-slate-800"}`}>
-                    {service.title}
-                  </h3>
-                </div>
-                <ArrowRight className={`w-4 h-4 transition-transform duration-300 ${activeService.id === service.id ? "text-white translate-x-0 opacity-100" : "text-slate-300 -translate-x-2 opacity-0 group-hover:opacity-100 group-hover:translate-x-0"
-                  }`} />
+                <span className="flex items-center gap-3">
+                  <span className={`text-xs font-semibold tracking-wider ${activeService.id === service.id ? "text-cyan-700" : "text-slate-400"}`}>
+                    0{index + 1}
+                  </span>
+                  <span className="text-sm font-semibold leading-snug md:text-base">{service.title}</span>
+                </span>
+                <ArrowRight className={`h-4 w-4 shrink-0 transition-transform ${activeService.id === service.id ? "translate-x-0 text-cyan-700" : "-translate-x-1 text-slate-300 group-hover:translate-x-0 group-hover:text-cyan-700"}`} />
               </button>
             ))}
           </div>
 
-          {/* Service Display Content */}
-          <div className="w-full lg:w-2/3">
+          <div className="min-w-0">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeService.id}
@@ -95,27 +85,27 @@ const Ourservices = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.3 }}
-                className="bg-slate-50 rounded-3xl overflow-hidden shadow-sm flex flex-col md:flex-row border border-slate-100"
+                className="grid overflow-hidden border border-slate-200 bg-slate-50 md:min-h-[430px] md:grid-cols-[1.08fr_0.92fr]"
               >
-                <div className="w-full md:w-1/2 h-[350px] md:h-auto">
+                <div className="relative min-h-[260px] overflow-hidden md:min-h-[430px]">
                   <img
                     src={activeService.image}
                     alt={activeService.title}
-                    className="w-full h-full object-cover transition-transform duration-[3s] hover:scale-105"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
                   />
                 </div>
-                <div className="w-full md:w-1/2 p-10 flex flex-col justify-center">
+                <div className="flex flex-col justify-center p-7 md:p-9 lg:p-10">
                   <div className="flex items-center gap-2 mb-4">
                     <span className="w-6 h-px bg-cyan-500"></span>
                     <span className="text-cyan-600 font-bold uppercase tracking-widest text-[10px]">Excellence Defined</span>
                   </div>
-                  <h3 className="text-2xl md:text-3xl font-black text-slate-900 mb-4 leading-tight">{activeService.title}</h3>
-                  <p className="text-slate-600 text-base leading-relaxed mb-8 opacity-80">
+                  <h3 className="text-2xl font-semibold leading-tight text-slate-900 md:text-3xl">{activeService.title}</h3>
+                  <p className="mb-7 mt-4 text-sm leading-7 text-slate-600 md:text-base">
                     {activeService.description}
                   </p>
                   <button
                     onClick={() => navigate(`/portfolio/${activeService.id === 'Design' ? '1' : activeService.id === 'renovation' ? '6' : '3'}`)}
-                    className="btn-cyan-elegant !text-[11px] !px-10 !py-4 w-fit uppercase tracking-widest shadow-xl"
+                    className="btn-cyan-elegant w-fit !px-7 !py-3.5 !text-[11px] uppercase tracking-widest shadow-sm"
                   >
                     View Case Study
                     <ArrowRight className="w-4 h-4 ml-2" />
@@ -126,7 +116,7 @@ const Ourservices = () => {
           </div>
         </div>
 
-        <div className="mt-20">
+        <div className="mt-14">
           <Feature />
         </div>
       </div>

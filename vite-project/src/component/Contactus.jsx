@@ -6,10 +6,9 @@ import {
   FaInstagram,
   FaFacebookF,
   FaWhatsapp,
-  FaLinkedinIn,
   FaTiktok,
 } from "react-icons/fa";
-import { Send } from "lucide-react";
+import { LoaderCircle, Send } from "lucide-react";
 import api from "../utils/api";
 
 const Contactus = () => {
@@ -52,166 +51,203 @@ const Contactus = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-slate-50 overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 lg:items-stretch">
-
-          {/* Left: Contact Info & Form */}
-          <div className="flex-1">
-            <div className="mb-16">
-              <h4 className="text-cyan-600 font-black uppercase tracking-[0.3em] mb-4 text-[10px]">Communication Hub</h4>
-              <h2 className="text-3xl md:text-4xl font-black text-slate-900 leading-[1.1] tracking-tight">
-                Architecting <br />
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-600 to-blue-600">Futures Today</span>
+    <section id="contact" className="overflow-hidden bg-[#f4f6f5]">
+      <div className="mx-auto max-w-[1600px] px-5 md:px-8 xl:px-12">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div>
+            <div className="mb-8">
+              <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-700">
+                <span className="h-px w-8 bg-cyan-700" />
+                Start a conversation
+              </p>
+              <h2 className="text-3xl font-semibold leading-tight tracking-tight text-slate-900 md:text-5xl">
+                Let&apos;s plan your
+                <span className="block text-cyan-700">next project.</span>
               </h2>
-              <p className="text-slate-500 text-sm md:text-lg font-medium max-w-lg opacity-90 leading-relaxed italic border-l-2 border-slate-200 pl-6">
-                Connect with our specialized structural engineering team to discuss blueprints, execution timelines, or technical audits.
+              <p className="mt-5 max-w-xl text-base leading-7 text-slate-600">
+                Tell us what you are looking to build. Our team can help you take the next step, from early design questions to project delivery.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-              <div className="flex items-start gap-4 p-6 rounded-[2rem] bg-white shadow-sm border border-slate-100 group transition-all hover:shadow-xl">
-                <div className="w-12 h-12 rounded-2xl bg-cyan-50 flex items-center justify-center flex-shrink-0 group-hover:bg-cyan-600 group-hover:text-white transition-all text-cyan-600">
-                  <FaMapMarkerAlt className="w-5 h-5" />
-                </div>
+            <div className="divide-y divide-slate-200 border-y border-slate-200">
+              <div className="flex gap-4 py-4">
+                <FaMapMarkerAlt className="mt-1 shrink-0 text-cyan-700" aria-hidden="true" />
                 <div>
-                  <h5 className="font-black text-slate-900 text-[10px] uppercase tracking-widest mb-1.5 opacity-40">Office Location</h5>
-                  <p className="text-slate-800 text-sm font-bold">Balkumari, Kathmandu, Nepal</p>
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Visit our office</h3>
+                  <p className="mt-1 text-sm font-medium text-slate-900">Balkumari, Kathmandu, Nepal</p>
                 </div>
               </div>
-
-              <div className="flex items-start gap-4 p-6 rounded-[2rem] bg-white shadow-sm border border-slate-100 group transition-all hover:shadow-xl">
-                <div className="w-12 h-12 rounded-2xl bg-cyan-50 flex items-center justify-center flex-shrink-0 group-hover:bg-cyan-600 group-hover:text-white transition-all text-cyan-600">
-                  <FaPhoneAlt className="w-5 h-5" />
-                </div>
+              <div className="flex gap-4 py-4">
+                <FaPhoneAlt className="mt-1 shrink-0 text-cyan-700" aria-hidden="true" />
                 <div>
-                  <h5 className="font-black text-slate-900 text-[10px] uppercase tracking-widest mb-1.5 opacity-40">Direct Lines</h5>
-                  <p className="text-slate-800 text-sm font-bold">9709848068, 9861281739</p>
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Call our team</h3>
+                  <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-slate-900">
+                    <a href="tel:+9779709848068" className="hover:text-cyan-700">+977 9709848068</a>
+                    <a href="tel:+9779861281739" className="hover:text-cyan-700">+977 9861281739</a>
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-4 py-4">
+                <FaEnvelope className="mt-1 shrink-0 text-cyan-700" aria-hidden="true" />
+                <div>
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Email</h3>
+                  <a href="mailto:homebizzeng@gmail.com" className="mt-1 inline-block text-sm font-medium text-slate-900 hover:text-cyan-700">
+                    homebizzeng@gmail.com
+                  </a>
                 </div>
               </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="bg-white p-10 rounded-[3rem] shadow-2xl shadow-slate-200/50 border border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-6 h-fit">
-              <div className="col-span-1">
-                <label className="block font-black text-slate-900 text-[10px] uppercase tracking-widest mb-3 ml-1">First Name</label>
-                <input
-                  type="text"
-                  name="firstName"
-                  value={formData.firstName}
-                  onChange={handleChange}
-                  placeholder="John"
-                  required
-                  className="w-full bg-slate-50 border-transparent focus:bg-white focus:border-cyan-200 focus:ring-8 focus:ring-cyan-500/5 rounded-2xl px-6 py-4 text-sm transition-all outline-none font-bold"
-                />
-              </div>
-              <div className="col-span-1">
-                <label className="block font-black text-slate-900 text-[10px] uppercase tracking-widest mb-3 ml-1">Last Name</label>
-                <input
-                  type="text"
-                  name="lastName"
-                  value={formData.lastName}
-                  onChange={handleChange}
-                  placeholder="Doe"
-                  required
-                  className="w-full bg-slate-50 border-transparent focus:bg-white focus:border-cyan-200 focus:ring-8 focus:ring-cyan-500/5 rounded-2xl px-6 py-4 text-sm transition-all outline-none font-bold"
-                />
-              </div>
-              <div className="col-span-2">
-                <label className="block font-black text-slate-900 text-[10px] uppercase tracking-widest mb-3 ml-1">Work Email</label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="name@company.com"
-                  required
-                  className="w-full bg-slate-50 border-transparent focus:bg-white focus:border-cyan-200 focus:ring-8 focus:ring-cyan-500/5 rounded-2xl px-6 py-4 text-sm transition-all outline-none font-bold"
-                />
-              </div>
-              <div className="col-span-2">
-                <label className="block font-black text-slate-900 text-[10px] uppercase tracking-widest mb-3 ml-1">Phone Number</label>
-                <input
-                  type="text"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="+977 9XXXXXXXXX"
-                  required
-                  className="w-full bg-slate-50 border-transparent focus:bg-white focus:border-cyan-200 focus:ring-8 focus:ring-cyan-500/5 rounded-2xl px-6 py-4 text-sm transition-all outline-none font-bold"
-                />
-              </div>
-              <div className="col-span-2">
-                <label className="block font-black text-slate-900 text-[10px] uppercase tracking-widest mb-3 ml-1">Message</label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Tell us about your project..."
-                  required
-                  rows="4"
-                  className="w-full bg-slate-50 border-transparent focus:bg-white focus:border-cyan-200 focus:ring-8 focus:ring-cyan-500/5 rounded-2xl px-6 py-4 text-sm transition-all outline-none font-bold"
-                ></textarea>
-              </div>
-              <div className="col-span-2 mt-4">
-                {status.msg && (
-                  <div className={`mb-4 p-4 rounded-2xl text-sm font-bold ${status.type === 'success' ? 'bg-green-50 text-green-600' : 'bg-red-50 text-red-600'}`}>
-                    {status.msg}
-                  </div>
-                )}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full btn-cyan-elegant !text-[12px] !py-5 flex items-center justify-center gap-4 uppercase tracking-[0.2em] shadow-2xl disabled:opacity-50"
+            <div className="mt-7">
+              <div className="mb-3 flex items-center justify-between gap-4">
+                <h3 className="text-sm font-semibold text-slate-900">Find our office</h3>
+                <a
+                  href="https://maps.google.com/?q=27.672000,85.344944"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-cyan-700 hover:underline"
                 >
-                  {loading ? "Sending..." : "Send Inquiry"}
-                  <Send className="w-5 h-5" />
-                </button>
+                  Open in Maps →
+                </a>
               </div>
-            </form>
-          </div>
-
-          {/* Right: Map and Info */}
-          <div className="w-full lg:w-[480px] flex flex-col gap-10">
-            <div className="rounded-[3.5rem] overflow-hidden shadow-2xl border-8 border-white flex-1 min-h-[400px] relative">
-              <iframe
-                title="Office Location"
-                src="https://www.google.com/maps?q=27.672000,85.344944&hl=en&z=15&output=embed"
-                width="100%"
-                height="100%"
-                className="grayscale hover:grayscale-0 transition-all duration-[1.5s]"
-                loading="lazy"
-              ></iframe>
-              <div className="absolute bottom-10 left-10 flex gap-4">
+              <div className="h-52 overflow-hidden border border-slate-200 bg-slate-200 md:h-60">
+                <iframe
+                  title="Homebizz Engineering office map"
+                  src="https://www.google.com/maps?q=27.672000,85.344944&hl=en&z=15&output=embed"
+                  width="100%"
+                  height="100%"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+              <div className="mt-4 flex items-center gap-5 text-slate-500">
                 {[
-                  { icon: <FaInstagram />, href: "https://www.instagram.com/homebizzengineering?igsh=ZTlhNnlzcnkyeDV2" },
-                  { icon: <FaFacebookF />, href: "https://www.facebook.com/share/19i8F9CGmT/" },
-                  { icon: <FaWhatsapp />, href: "https://wa.me/9709848068" },
-                  { icon: <FaTiktok />, href: "https://www.tiktok.com/@homebizz_engineering?_t=ZS-8yhN4oCS9ie&_r=1" }
-                ].map((social, i) => (
-                  <a key={i} href={social.href} target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-2xl bg-white/95 backdrop-blur-md shadow-xl flex items-center justify-center text-slate-900 hover:bg-cyan-600 hover:text-white transition-all transform hover:-translate-y-1">
+                  { label: "Instagram", icon: <FaInstagram />, href: "https://www.instagram.com/homebizzengineering?igsh=ZTlhNnlzcnkyeDV2" },
+                  { label: "Facebook", icon: <FaFacebookF />, href: "https://www.facebook.com/share/19i8F9CGmT/" },
+                  { label: "WhatsApp", icon: <FaWhatsapp />, href: "https://wa.me/9709848068" },
+                  { label: "TikTok", icon: <FaTiktok />, href: "https://www.tiktok.com/@homebizz_engineering?_t=ZS-8yhN4oCS9ie&_r=1" }
+                ].map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    aria-label={social.label}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-cyan-700"
+                  >
                     {social.icon}
                   </a>
                 ))}
               </div>
             </div>
-
-            <div className="bg-brand rounded-[2.5rem] p-8 text-white relative overflow-hidden group border border-white/10 shadow-xl shadow-cyan-600/10 h-fit">
-              <div className="absolute -top-10 -right-10 p-10 opacity-10 group-hover:scale-125 transition-transform duration-1000 rotate-12">
-                <FaEnvelope className="text-[10rem]" />
-              </div>
-              <h4 className="font-black text-xl mb-3 italic tracking-tight">Corporate Inquiry?</h4>
-              <p className="text-cyan-50 text-xs mb-8 opacity-90 leading-relaxed font-medium">
-                Send us an email for bulk project handling, tenders, and long-term contracts.
-              </p>
-              <a href="mailto:homebizzeng@gmail.com" className="flex items-center gap-4 font-black text-base group/link transition-all hover:text-white/80">
-                <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center border border-white/10 group-hover/link:border-white transition-all shadow-inner">
-                  <FaEnvelope className="w-5 h-5 text-white" />
-                </div>
-                <span className="tracking-tight uppercase text-sm">homebizzeng@gmail.com</span>
-              </a>
-            </div>
           </div>
 
+          <form
+            onSubmit={handleSubmit}
+            aria-busy={loading}
+            className="h-fit border border-slate-200 bg-white p-5 shadow-[0_18px_55px_-32px_rgba(15,23,42,0.35)] md:p-8 lg:p-10"
+          >
+            <div className="mb-7 flex flex-col gap-3 border-b border-slate-100 pb-6 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-cyan-700">
+                  <span className="h-2 w-2 bg-cyan-600" />
+                  Project inquiry
+                </p>
+                <h3 className="text-2xl font-semibold tracking-tight text-slate-900 md:text-3xl">Let&apos;s talk about your project</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">Tell us a little about what you need. Our team will help with the next step.</p>
+              </div>
+              <span className="shrink-0 text-xs font-medium text-slate-400">All fields required</span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-x-5 gap-y-5 md:grid-cols-2">
+              <div>
+                <label htmlFor="contact-first-name" className="mb-2 block text-sm font-medium text-slate-800">First name</label>
+                <input
+                  id="contact-first-name"
+                  type="text"
+                  name="firstName"
+                  value={formData.firstName}
+                  onChange={handleChange}
+                  autoComplete="given-name"
+                  required
+                  className="w-full rounded-sm border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus:border-cyan-700 focus:bg-white focus:ring-4 focus:ring-cyan-700/10"
+                />
+              </div>
+              <div>
+                <label htmlFor="contact-last-name" className="mb-2 block text-sm font-medium text-slate-800">Last name</label>
+                <input
+                  id="contact-last-name"
+                  type="text"
+                  name="lastName"
+                  value={formData.lastName}
+                  onChange={handleChange}
+                  autoComplete="family-name"
+                  required
+                  className="w-full rounded-sm border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus:border-cyan-700 focus:bg-white focus:ring-4 focus:ring-cyan-700/10"
+                />
+              </div>
+              <div>
+                <label htmlFor="contact-email" className="mb-2 block text-sm font-medium text-slate-800">Email address</label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  autoComplete="email"
+                  required
+                  className="w-full rounded-sm border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus:border-cyan-700 focus:bg-white focus:ring-4 focus:ring-cyan-700/10"
+                />
+              </div>
+              <div>
+                <label htmlFor="contact-phone" className="mb-2 block text-sm font-medium text-slate-800">Phone number</label>
+                <input
+                  id="contact-phone"
+                  type="tel"
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  autoComplete="tel"
+                  required
+                  className="w-full rounded-sm border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus:border-cyan-700 focus:bg-white focus:ring-4 focus:ring-cyan-700/10"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label htmlFor="contact-message" className="mb-2 block text-sm font-medium text-slate-800">How can we help?</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="What are you planning to build, renovate, or improve? Include the location and any details that may help."
+                  required
+                  rows="5"
+                  className="min-h-36 w-full resize-y rounded-sm border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-sm leading-6 text-slate-900 outline-none transition-colors placeholder:text-slate-400 hover:border-slate-300 focus:border-cyan-700 focus:bg-white focus:ring-4 focus:ring-cyan-700/10"
+                />
+              </div>
+            </div>
+
+            {status.msg && (
+              <div role="status" aria-live="polite" className={`mt-5 border-l-2 px-4 py-3 text-sm ${status.type === 'success' ? 'border-green-600 bg-green-50 text-green-800' : 'border-red-600 bg-red-50 text-red-800'}`}>
+                {status.msg}
+              </div>
+            )}
+            <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs leading-5 text-slate-500">Your information will only be used to respond to this inquiry.</p>
+              <button
+                type="submit"
+                disabled={loading}
+                className="btn-cyan-elegant min-h-12 w-full !rounded-sm !px-7 !py-3 text-sm font-semibold shadow-sm disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+              >
+                {loading ? "Sending..." : "Send inquiry"}
+                {loading ? (
+                  <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </section>

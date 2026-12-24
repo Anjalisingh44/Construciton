@@ -20,7 +20,37 @@ const faqs = [
     questionNp: "किन HomeBizz सँगै काम गर्ने ?",
     answer: "We prioritize integrity, technical expertise, and on-time delivery. Your satisfaction and structural safety are our primary goals.",
     answerNp: "हामी इमानदार, दक्ष र समयमै सेवा दिने हो। तपाईंको सन्तुष्टि नै हाम्रो प्राथमिकता हो।",
-  }
+  },
+  {
+    question: "What services does HomeBizz provide?",
+    questionNp: "HomeBizz ले कुन-कुन सेवा प्रदान गर्छ?",
+    answer: "Our services include design and build, renovation and repair, interior design, and architectural and structural design.",
+    answerNp: "हाम्रा सेवाहरूमा डिजाइन तथा निर्माण, मर्मत तथा नवीकरण, इन्टेरियर डिजाइन, र वास्तुकला तथा संरचनात्मक डिजाइन समावेश छन्।",
+  },
+  {
+    question: "How can I request a project estimate?",
+    questionNp: "म आफ्नो परियोजनाको लागत अनुमान कसरी माग्न सक्छु?",
+    answer: "Share the project location and what you have in mind. Drawings, measurements, or site photos can help us understand the scope and discuss the next steps.",
+    answerNp: "परियोजनाको स्थान र आफ्नो आवश्यकताबारे जानकारी दिनुहोस्। नक्सा, नाप वा साइटका तस्बिरले कामको दायरा बुझ्न र अर्को चरणबारे छलफल गर्न मद्दत गर्छ।",
+  },
+  {
+    question: "How long will my project take?",
+    questionNp: "मेरो परियोजना पूरा हुन कति समय लाग्छ?",
+    answer: "Timing depends on the project scope, site conditions, approvals, and material choices. Once we understand the requirements, we can discuss a realistic schedule and key milestones.",
+    answerNp: "समय परियोजनाको दायरा, साइटको अवस्था, आवश्यक स्वीकृति र सामग्रीको छनोटमा निर्भर हुन्छ। आवश्यकता बुझेपछि हामी यथार्थपरक समयतालिका र मुख्य चरणबारे छलफल गर्छौं।",
+  },
+  {
+    question: "Can you renovate or repair an existing property?",
+    questionNp: "के तपाईंले पुरानो भवनको मर्मत वा नवीकरण गर्नुहुन्छ?",
+    answer: "Yes. We can review the existing property's condition and your goals, then discuss suitable repair, upgrade, or renovation options.",
+    answerNp: "हो। हामी भवनको हालको अवस्था र तपाईंको आवश्यकताबारे बुझेर उपयुक्त मर्मत, सुधार वा नवीकरणका विकल्पबारे छलफल गर्न सक्छौं।",
+  },
+  {
+    question: "What should I prepare for the first discussion?",
+    questionNp: "पहिलो छलफलका लागि मैले के तयारी गर्नुपर्छ?",
+    answer: "If available, bring the site location, any plans or measurements, photos, and a short list of your priorities. An approximate budget or preferred timing can also help.",
+    answerNp: "सम्भव भए साइटको स्थान, नक्सा वा नाप, तस्बिर र आफ्ना प्राथमिकताहरूको सूची ल्याउनुहोस्। अनुमानित बजेट वा चाहेको समयबारे जानकारीले पनि मद्दत गर्छ।",
+  },
 ];
 
 const QA = () => {
@@ -52,13 +82,13 @@ const QA = () => {
             >
               <button
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full flex items-center justify-between p-5 text-left"
+                className="flex w-full items-center justify-between p-5 text-left md:p-6"
               >
                 <div className="flex-grow pr-4">
-                  <h3 className={`text-sm font-bold transition-colors ${openIndex === index ? "text-cyan-700" : "text-slate-800"}`}>
+                  <h3 className={`text-base font-bold leading-snug transition-colors md:text-lg ${openIndex === index ? "text-cyan-700" : "text-slate-800"}`}>
                     {faq.question}
                   </h3>
-                  <span className="block text-[11px] text-slate-400 mt-1 font-medium italic opacity-70">
+                  <span className="mt-1 block text-sm font-medium leading-6 text-slate-500">
                     {faq.questionNp}
                   </span>
                 </div>
@@ -78,10 +108,10 @@ const QA = () => {
                     className="overflow-hidden"
                   >
                     <div className="p-5 pt-0 border-t border-cyan-100/50 mt-2">
-                      <p className="text-slate-600 text-sm leading-relaxed mb-3">
+                      <p className="mb-3 text-base leading-7 text-slate-700">
                         {faq.answer}
                       </p>
-                      <p className="text-slate-500 text-xs leading-relaxed italic border-l-2 border-cyan-100 pl-4">
+                      <p className="border-l-2 border-cyan-200 pl-4 text-sm leading-6 text-slate-600 md:text-base">
                         {faq.answerNp}
                       </p>
                     </div>

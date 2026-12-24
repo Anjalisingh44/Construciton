@@ -53,11 +53,11 @@ const Workingmethod = () => {
   const isInView = useInView(ref, { once: true, amount: 0.1 });
 
   return (
-    <section id="workingmethod" className="py-20 md:py-24 bg-slate-900 overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
+    <section id="workingmethod" className="bg-slate-900 overflow-hidden">
+      <div className="mx-auto max-w-[1600px] px-5 md:px-8 xl:px-12">
         <div className="text-center mb-16">
           <h4 className="text-cyan-500 font-bold uppercase tracking-[0.2em] mb-4 text-[10px]">Our Workflow</h4>
-          <h2 className="text-3xl md:text-5xl font-black text-white mb-6">Methodical <span className="text-cyan-400 font-extrabold italic">Excellence</span></h2>
+          <h2 className="text-3xl md:text-5xl font-semibold text-white mb-5">A clear process. <span className="text-cyan-300">A better build.</span></h2>
           <p className="text-slate-400 max-w-xl mx-auto text-sm md:text-base opacity-80 decoration-cyan-500/30">A systematic approach ensures every project is delivered with surgical precision and structural integrity.</p>
         </div>
 
@@ -74,9 +74,9 @@ const Workingmethod = () => {
               className="relative group h-full"
               variants={childVariants}
             >
-              <div className="bg-slate-800/40 border border-slate-700/50 p-8 rounded-[2rem] text-center h-full transition-all duration-500 hover:bg-slate-800 hover:shadow-2xl hover:shadow-cyan-500/5 border-b-4 hover:border-b-cyan-500">
+              <div className="bg-slate-800/40 border border-slate-700/50 p-6 rounded-md text-left h-full transition-colors duration-300 hover:bg-slate-800 hover:border-cyan-700">
                 <div className="mb-8 relative">
-                  <div className="w-20 h-20 bg-brand/5 rounded-2xl mx-auto flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
+                  <div className="w-16 h-16 bg-white/5 rounded-md flex items-center justify-center transition-colors duration-300 group-hover:bg-white/10">
                     <img
                       src={step.image}
                       alt={step.title}
@@ -84,12 +84,12 @@ const Workingmethod = () => {
                     />
                   </div>
                   {/* Step Number Badge */}
-                  <span className="absolute -top-3 -right-3 bg-slate-950 border border-slate-700 text-brand font-black text-[10px] w-8 h-8 rounded-full flex items-center justify-center shadow-lg">
+                  <span className="absolute -top-2 -right-2 bg-slate-950 border border-slate-700 text-cyan-300 font-semibold text-xs w-7 h-7 flex items-center justify-center">
                     {index + 1}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-white mb-3 tracking-tight">{step.title}</h3>
-                <p className="text-slate-400 text-xs md:text-sm leading-relaxed opacity-70 px-2">{step.description}</p>
+                <h3 className="text-base font-semibold text-white mb-3 tracking-tight">{step.title}</h3>
+                <p className="text-slate-400 text-sm leading-relaxed">{step.description}</p>
               </div>
 
               {/* Connector line for desktop */}

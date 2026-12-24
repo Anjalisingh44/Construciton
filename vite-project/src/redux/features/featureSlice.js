@@ -16,7 +16,7 @@ const initialState = {
     },
     {
       image: bishwojit,
-      title: "HR Manager",
+      title: "Chief Executive Officer",
       name: "Er. Bishwojit Singh",
       description: "Structural Engineer"
     },

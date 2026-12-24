@@ -89,13 +89,13 @@ const Projects = () => {
   };
 
   return (
-    <section id='projects' className="py-20 md:py-24 bg-slate-50">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
+    <section id='projects' className="bg-slate-50">
+      <div className="mx-auto max-w-[1600px] px-5 md:px-8 xl:px-12">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 md:mb-20 gap-8">
-          <div className="max-w-2xl px-6 border-l-4 border-cyan-500">
-            <h4 className="text-cyan-600 font-bold uppercase tracking-[0.25em] mb-4 text-[10px]">Recent Portfolios</h4>
-            <h2 className="text-3xl md:text-5xl font-black text-slate-900 leading-[1.1] tracking-tight">
-              Evidence of <br /><span className="text-cyan-600">Engineering Mastery</span>
+          <div className="max-w-2xl border-l-2 border-cyan-600 pl-6">
+            <h4 className="text-cyan-700 font-semibold uppercase tracking-[0.16em] mb-4 text-[10px]">Selected work</h4>
+            <h2 className="text-3xl md:text-5xl font-semibold text-slate-900 leading-[1.1] tracking-tight">
+              Thoughtful design.<br /><span className="text-cyan-700">Built to perform.</span>
             </h2>
           </div>
           <button
@@ -106,7 +106,7 @@ const Projects = () => {
           </button>
         </div>
 
-        <div className="grid gap-x-8 gap-y-16 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => (
             <motion.div
               key={project._id || project.id}
