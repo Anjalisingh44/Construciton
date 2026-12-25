@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://homebizz.com.np/sitemap.xml
