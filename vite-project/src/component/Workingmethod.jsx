@@ -4,6 +4,7 @@ import confirmImg from '../assets/online.png';
 import arriveImg from '../assets/real-time.png';
 import solvedImg from '../assets/problem-solving.png';
 import billingImg from '../assets/file.png';
+import { ArrowRight } from 'lucide-react';
 import { motion, useInView } from 'framer-motion';
 
 const steps = [
@@ -94,7 +95,10 @@ const Workingmethod = () => {
 
               {/* Connector line for desktop */}
               {index < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-[25%] -right-5 w-10 h-px bg-slate-700/50 z-0"></div>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="absolute right-[-28px] top-[25%] z-10 hidden h-4 w-4 -translate-y-1/2 text-cyan-300 lg:block"
+                />
               )}
             </motion.div>
           ))}

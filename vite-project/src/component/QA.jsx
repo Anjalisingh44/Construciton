@@ -59,30 +59,32 @@ const QA = () => {
   const isInView = useInView(ref, { once: true, amount: 0.2 });
 
   return (
-    <section className="py-24 bg-white" id="faq">
-      <div className="max-w-4xl mx-auto px-6" ref={ref}>
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center justify-center p-2 bg-slate-50 rounded-full mb-4">
-            <HelpCircle className="w-4 h-4 text-cyan-500 mr-2" />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Support Center</span>
+    <section className="bg-white" id="faq">
+      <div className="mx-auto max-w-5xl px-5 md:px-8" ref={ref}>
+        <div className="mb-10 text-center md:mb-12">
+          <div className="mb-4 inline-flex items-center justify-center gap-2 bg-slate-50 px-3 py-2">
+            <HelpCircle className="h-4 w-4 text-cyan-700" />
+            <span className="section-eyebrow !text-[10px]">Support Center</span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4">Common Questions</h2>
-          <p className="text-slate-500 text-sm max-w-md mx-auto">Everything you need to know about our engineering and construction processes.</p>
+          <h2 className="section-heading mb-4">Common Questions</h2>
+          <p className="mx-auto max-w-xl text-base leading-7 text-slate-600">Helpful details about planning, design, construction, and working with our team.</p>
         </div>
 
-        <div className="space-y-3">
+        <div className="divide-y divide-slate-200 border-y border-slate-200">
           {faqs.map((faq, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 10 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: index * 0.1 }}
-              className={`group border rounded-2xl transition-all duration-300 ${openIndex === index ? "border-cyan-200 bg-cyan-50/20 shadow-sm" : "border-slate-100 hover:border-slate-200"
+              className={`group transition-colors duration-200 ${openIndex === index ? "bg-cyan-50/40" : "hover:bg-slate-50"
                 }`}
             >
               <button
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="flex w-full items-center justify-between p-5 text-left md:p-6"
+                aria-expanded={openIndex === index}
+                aria-controls={`faq-answer-${index}`}
+                className="flex w-full items-center justify-between gap-4 px-4 py-5 text-left md:px-6 md:py-6"
               >
                 <div className="flex-grow pr-4">
                   <h3 className={`text-base font-bold leading-snug transition-colors md:text-lg ${openIndex === index ? "text-cyan-700" : "text-slate-800"}`}>
@@ -92,7 +94,7 @@ const QA = () => {
                     {faq.questionNp}
                   </span>
                 </div>
-                <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all ${openIndex === index ? "bg-cyan-500 text-white rotate-0" : "bg-slate-50 text-slate-400"
+                <div className={`flex h-9 w-9 flex-shrink-0 items-center justify-center transition-colors ${openIndex === index ? "bg-cyan-700 text-white" : "bg-white text-slate-600 ring-1 ring-slate-200"
                   }`}>
                   {openIndex === index ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                 </div>
@@ -101,13 +103,14 @@ const QA = () => {
               <AnimatePresence>
                 {openIndex === index && (
                   <motion.div
+                    id={`faq-answer-${index}`}
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.3, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="p-5 pt-0 border-t border-cyan-100/50 mt-2">
+                    <div className="border-t border-slate-200 px-4 pb-5 pt-4 md:px-6 md:pb-6">
                       <p className="mb-3 text-base leading-7 text-slate-700">
                         {faq.answer}
                       </p>

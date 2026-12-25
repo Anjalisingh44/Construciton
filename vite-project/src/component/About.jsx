@@ -8,7 +8,7 @@ const About = () => {
   const isInView = useInView(ref, { triggerOnce: true, amount: 0.2 });
 
   return (
-    <section id="about" className="relative overflow-hidden bg-[#f6f7f5] py-16 md:py-20" ref={ref}>
+    <section id="about" className="relative overflow-hidden bg-[#f6f7f5]" ref={ref}>
       <div className="relative z-10 mx-auto max-w-[1600px] px-5 md:px-8 xl:px-12">
         <div className="flex flex-col items-center gap-10 lg:flex-row lg:gap-20">
           <motion.div
@@ -35,15 +35,15 @@ const About = () => {
             <div className="mb-6 space-y-4">
               <div className="flex items-center gap-3">
                 <span className="h-px w-10 bg-cyan-600"></span>
-                <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-700">About Homebizz</h4>
+                <h4 className="section-eyebrow">About Homebizz</h4>
               </div>
-              <h2 className="text-3xl font-semibold leading-tight tracking-tight text-slate-900 md:text-5xl">
+              <h2 className="section-heading">
                 Good projects begin with
                 <span className="block text-cyan-700">good engineering.</span>
               </h2>
             </div>
 
-            <p className="mb-8 max-w-2xl text-base leading-7 text-slate-600">
+            <p className="section-copy mb-8 max-w-2xl">
               Homebizz brings design, engineering, and construction together under one roof. Our team plans carefully, communicates clearly, and builds with the safety and long-term performance of every project in mind.
             </p>
 

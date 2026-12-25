@@ -18,7 +18,7 @@ const OutsourceSection = () => {
           <motion.h4
             initial={{ opacity: 0, y: 10 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            className="text-cyan-600 font-bold uppercase tracking-[0.25em] mb-4 text-[10px]"
+            className="section-eyebrow mb-4"
           >
             The Visionaries
           </motion.h4>
@@ -26,7 +26,7 @@ const OutsourceSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.1 }}
-            className="text-3xl md:text-5xl font-black text-slate-900 mb-8 tracking-tight"
+            className="section-heading mb-6"
           >
             Meet the people behind our projects.
           </motion.h2>

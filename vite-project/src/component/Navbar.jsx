@@ -34,15 +34,15 @@ const Navbar = () => {
       <div className="bg-slate-900 border-b border-white/5 hidden lg:flex items-center px-8 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-white relative h-[40px]">
         {/* Centered Phone & Email */}
         <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-8">
-          <div className="flex items-center gap-2 group cursor-pointer">
+          <a href="tel:+9779709848068" className="group flex items-center gap-2">
             <FaPhone className="text-cyan-400 group-hover:scale-110 transition-transform" />
             <span className="opacity-80 group-hover:opacity-100 transition-opacity">+977 9709848068</span>
-          </div>
+          </a>
           <div className="w-px h-3 bg-white/20"></div>
-          <div className="flex items-center gap-2 group cursor-pointer">
+          <a href="mailto:homebizzeng@gmail.com" className="group flex items-center gap-2">
             <FaEnvelope className="text-cyan-400 group-hover:scale-110 transition-transform" />
             <span className="opacity-80 group-hover:opacity-100 transition-opacity">homebizzeng@gmail.com</span>
-          </div>
+          </a>
         </div>
 
         {/* Right: Social Icons */}
@@ -61,13 +61,13 @@ const Navbar = () => {
       </div>
 
       {/* Main Navbar */}
-      <nav className="h-[70px] px-6 md:px-12 lg:px-20 flex items-center justify-between">
-        <HashLink smooth to="/#home" className="flex items-center w-[145px] h-[45px]">
-          <img src={logo} alt="Logo" className="w-[100px] h-auto px-2" />
+      <nav className="flex h-[70px] items-center justify-between px-5 md:px-8 xl:px-12">
+        <HashLink smooth to="/#home" aria-label="Homebizz Engineering home" className="flex h-[45px] w-[120px] items-center">
+          <img src={logo} alt="Homebizz Engineering" className="h-auto w-[100px]" />
         </HashLink>
 
         {/* Desktop Menu */}
-        <div className="hidden lg:flex justify-center flex-1 gap-12">
+        <div className="hidden flex-1 items-center justify-center gap-4 lg:flex xl:gap-7">
           {navLinks.map((link, idx) => (
             <HashLink
               key={idx}
@@ -75,7 +75,7 @@ const Navbar = () => {
               to={link.href}
               className="group relative"
             >
-              <span className="text-[12px] font-black uppercase tracking-[0.2em] text-slate-700 group-hover:text-cyan-600 transition-colors duration-300">
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-700 transition-colors duration-300 group-hover:text-cyan-800">
                 {link.label}
               </span>
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-500 transition-all duration-500 group-hover:w-full"></span>
@@ -87,16 +87,17 @@ const Navbar = () => {
 
         {/* Desktop CTA */}
         <div className="hidden lg:block">
-          <HashLink smooth to="/#contact">
-            <button className="btn-cyan-elegant !px-6 !py-2.5 !text-[10px] uppercase tracking-[0.15em] font-black shadow-lg">
-              Consult Now
-            </button>
+          <HashLink smooth to="/#contact" className="btn-cyan-elegant !min-h-11 !px-5 !text-xs uppercase tracking-[0.1em]">
+            Contact Us
           </HashLink>
         </div>
 
         {/* Mobile Menu Toggle */}
         <button
-          className="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 focus:outline-none"
+          type="button"
+          aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isMobileMenuOpen}
+          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 focus:outline-none lg:hidden"
           onClick={() => setMobileMenuOpen(!isMobileMenuOpen)}
         >
           <span className={`w-6 h-0.5 bg-slate-900 transition-all ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : 'bg-cyan-600'}`}></span>
@@ -119,10 +120,8 @@ const Navbar = () => {
               {link.label}
             </HashLink>
           ))}
-          <HashLink smooth to="/#contact" onClick={handleLinkClick}>
-            <button className="btn-cyan-elegant w-full !py-4 uppercase tracking-[0.2em] font-black shadow-xl">
-              Get Started
-            </button>
+          <HashLink smooth to="/#contact" onClick={handleLinkClick} className="btn-cyan-elegant w-full !py-4 uppercase tracking-[0.12em]">
+            Get Started
           </HashLink>
         </div>
       </div>

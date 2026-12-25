@@ -91,10 +91,10 @@ const Projects = () => {
   return (
     <section id='projects' className="bg-slate-50">
       <div className="mx-auto max-w-[1600px] px-5 md:px-8 xl:px-12">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 md:mb-20 gap-8">
-          <div className="max-w-2xl border-l-2 border-cyan-600 pl-6">
-            <h4 className="text-cyan-700 font-semibold uppercase tracking-[0.16em] mb-4 text-[10px]">Selected work</h4>
-            <h2 className="text-3xl md:text-5xl font-semibold text-slate-900 leading-[1.1] tracking-tight">
+        <div className="mb-12 flex flex-col items-start justify-between gap-8 md:mb-14 md:flex-row md:items-end">
+          <div className="max-w-2xl border-l-2 border-cyan-700 pl-6">
+            <h4 className="section-eyebrow mb-4">Selected work</h4>
+            <h2 className="section-heading">
               Thoughtful design.<br /><span className="text-cyan-700">Built to perform.</span>
             </h2>
           </div>

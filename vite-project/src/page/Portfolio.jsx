@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, MapPin, CheckCircle2 } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import api from '../utils/api';
+import ProjectCard from '../component/ProjectCard';
 
 // Assets
 import hb2 from '../assets/homebizz2.jpeg';
@@ -81,6 +82,22 @@ const staticProjects = [
     }
 ];
 
+const findProject = (projects, id) => {
+    if (!id) return undefined;
+
+    const matchingProject = projects.find(
+        project => String(project._id) === String(id) || String(project.id) === String(id)
+    );
+    if (matchingProject) return matchingProject;
+
+    const legacyId = /^(?:s)?([1-6])$/.exec(id);
+    if (!legacyId) return undefined;
+
+    // Preserve old numeric routes by matching their position in the project list.
+    const projectIndex = Number(legacyId[1]) - 1;
+    return projects[projectIndex] || staticProjects[projectIndex];
+};
+
 const Portfolio = ({ id: staticId }) => {
     const navigate = useNavigate();
     const { id: paramId } = useParams();
@@ -92,6 +109,7 @@ const Portfolio = ({ id: staticId }) => {
 
     useEffect(() => {
         window.scrollTo(0, 0);
+        setLoading(true);
         fetchProjects();
     }, [currentId]);
 
@@ -111,7 +129,7 @@ const Portfolio = ({ id: staticId }) => {
         }
     };
 
-    const project = projects.find(p => String(p._id) === String(currentId) || String(p.id) === String(currentId));
+    const project = findProject(projects, currentId);
 
     if (loading) {
         return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
@@ -131,7 +149,7 @@ const Portfolio = ({ id: staticId }) => {
             <div className="mx-auto max-w-[1600px] px-5 md:px-8 xl:px-12">
                 <button
                     onClick={() => navigate('/')}
-                    className="flex items-center gap-2 text-slate-500 hover:text-cyan-600 transition-colors uppercase text-[10px] font-black tracking-widest mb-8"
+                    className="mb-8 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 transition-colors hover:text-cyan-800"
                 >
                     <ArrowLeft className="w-4 h-4" /> Back to Home
                 </button>
@@ -141,61 +159,60 @@ const Portfolio = ({ id: staticId }) => {
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start"
+                        className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16"
                     >
                         {/* Image Section */}
-                        <div className="w-full lg:w-1/2 relative group">
-                            <div className="overflow-hidden rounded-[2rem] shadow-2xl border-4 border-slate-50">
+                        <div className="relative w-full overflow-hidden bg-slate-100">
+                            <div className="overflow-hidden">
                                 <img
                                     src={project.image}
                                     alt={project.title}
-                                    className="w-full aspect-[4/3] object-cover"
+                                    className="aspect-[4/3] w-full object-cover"
                                 />
                             </div>
-                            <div className="absolute top-8 right-8 bg-white/90 backdrop-blur-md px-6 py-3 rounded-full shadow-xl border border-white/20">
-                                <p className="text-[10px] font-black text-slate-900 uppercase tracking-widest">{project.category}</p>
+                            <div className="absolute left-4 top-4 border border-white/70 bg-white/95 px-4 py-2">
+                                <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-800">{project.category}</p>
                             </div>
                         </div>
 
                         {/* Info Section */}
-                        <div className="w-full lg:w-1/2 pt-4">
-                            <div className="flex items-center gap-2 text-cyan-600 mb-6 font-black uppercase text-[11px] tracking-[0.3em]">
+                        <div className="w-full pt-2 lg:pt-6">
+                            <div className="mb-5 flex items-center gap-2 text-sm font-semibold text-cyan-800">
                                 <MapPin className="w-4 h-4" />
                                 {project.location || "Kathmandu, Nepal"}
                             </div>
 
-                            <h1 className="text-4xl md:text-6xl font-black text-slate-900 mb-8 tracking-tighter leading-[1.1]">{project.title}</h1>
+                            <h1 className="section-heading mb-6">{project.title}</h1>
 
-                            <p className="text-slate-500 text-lg leading-relaxed mb-10 font-medium opacity-90 border-l-4 border-cyan-500 pl-8">
+                            <p className="mb-8 border-l-2 border-cyan-700 pl-5 text-base leading-7 text-slate-700 md:text-lg md:leading-8">
                                 {project.description}
                             </p>
 
                             {/* Specs Grid */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">
+                            <div className="mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 {(project.specs || ["Seismic-Resistant Structure", "High-Performance Foundation"]).map((spec, i) => (
-                                    <div key={i} className="flex items-center gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                                        <CheckCircle2 className="w-5 h-5 text-cyan-500" />
-                                        <span className="text-[11px] font-black uppercase text-slate-700 tracking-wider font-montserrat">{spec}</span>
+                                    <div key={i} className="flex items-start gap-3 border border-slate-200 bg-slate-50 p-4">
+                                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-700" />
+                                        <span className="text-sm font-medium leading-5 text-slate-700">{spec}</span>
                                     </div>
                                 ))}
                             </div>
 
-                            <div className="flex items-center gap-8 py-6 border-t border-slate-100 pt-10">
+                            <div className="flex flex-wrap items-center gap-x-10 gap-y-5 border-t border-slate-200 py-6">
                                 <div>
-                                    <h5 className="text-[10px] uppercase font-black text-slate-400 tracking-widest mb-1">Project Status</h5>
-                                    <p className="text-sm font-black text-slate-900">{project.status || "Completed"}</p>
+                                    <h5 className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Project Status</h5>
+                                    <p className="text-base font-semibold text-slate-900">{project.status || "Completed"}</p>
                                 </div>
-                                <div className="w-px h-8 bg-slate-200"></div>
                                 <div>
-                                    <h5 className="text-[10px] uppercase font-black text-slate-400 tracking-widest mb-1">Construction Scale</h5>
-                                    <p className="text-sm font-black text-slate-900">{project.area || "Dynamic Scale"}</p>
+                                    <h5 className="mb-1 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Construction Scale</h5>
+                                    <p className="text-base font-semibold text-slate-900">{project.area || "Project scale varies"}</p>
                                 </div>
                             </div>
 
-                            <div className="mt-12">
+                            <div className="mt-4">
                                 <button
                                     onClick={() => navigate('/#contact')}
-                                    className="btn-cyan-elegant !px-12 !py-4 uppercase tracking-widest"
+                                    className="btn-cyan-elegant !px-7 uppercase tracking-wide"
                                 >
                                     Inquire About Similar Works
                                 </button>
@@ -205,25 +222,16 @@ const Portfolio = ({ id: staticId }) => {
                 ) : (
                     // Default All Projects View
                     <div>
-                        <div className="border-l-4 border-cyan-500 pl-8 mb-16">
-                            <h4 className="text-cyan-600 font-black uppercase tracking-[0.4em] text-[11px] mb-4">Official Portfolio</h4>
-                            <h1 className="text-4xl md:text-6xl font-black text-slate-900 leading-tight tracking-tighter">
-                                Our Complete <br />
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600">Inventory.</span>
+                        <div className="mb-12 max-w-3xl border-l-2 border-cyan-700 pl-6 md:mb-14">
+                            <h4 className="section-eyebrow mb-4">Our Portfolio</h4>
+                            <h1 className="section-heading">
+                                Projects built around
+                                <span className="block text-cyan-800">real needs.</span>
                             </h1>
                         </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                             {projects.map(p => (
-                                <div key={p._id || p.id} onClick={() => navigate(`/portfolio/${p._id || p.id}`)} className="cursor-pointer group">
-                                    <div className="rounded-3xl overflow-hidden mb-4 shadow-xl">
-                                        <img
-                                            src={p.image}
-                                            alt={p.title}
-                                            className="aspect-video object-cover transition-transform group-hover:scale-105"
-                                        />
-                                    </div>
-                                    <h3 className="font-black text-lg text-slate-900 uppercase tracking-widest">{p.title}</h3>
-                                </div>
+                                <ProjectCard key={p._id || p.id} project={p} />
                             ))}
                         </div>
                     </div>

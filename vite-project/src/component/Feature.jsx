@@ -54,12 +54,12 @@ const Feature = () => {
               <span className="h-px w-8 bg-cyan-400" />
               How we work
             </p>
-            <h2 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
+            <h2 className="section-heading max-w-2xl !text-white">
               Clear thinking.
               <span className="block text-cyan-300">Careful building.</span>
             </h2>
           </div>
-          <p className="max-w-xl text-base leading-7 text-white/90 md:justify-self-end md:text-lg md:leading-8">
+          <p className="max-w-xl text-base leading-7 text-white/95 md:justify-self-end md:text-lg md:leading-8">
             Homebizz brings design, structural engineering, and construction into one connected process. We guide each project from the first site conversation through planning, delivery, and handover.
           </p>
         </motion.div>

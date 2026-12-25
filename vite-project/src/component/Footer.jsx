@@ -8,12 +8,12 @@ import { IoLocationSharp } from "react-icons/io5";
 
 const Footer = () => {
   return (
-    <footer className="bg-slate-900 text-white pt-24 pb-12 overflow-hidden relative border-t border-slate-800">
+    <footer className="relative overflow-hidden border-t border-slate-800 bg-slate-900 pt-16 pb-8 text-white md:pt-20">
       {/* Structural Background Pattern */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '40px 40px' }}></div>
 
       <div className="relative z-10 mx-auto max-w-[1600px] px-5 md:px-8 xl:px-12">
-        <div className="mb-16 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        <div className="mb-16 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-x-5">
 
           {/* Identity Column */}
           <div className="space-y-6 md:col-span-2 lg:col-span-3">
@@ -45,8 +45,8 @@ const Footer = () => {
 
           {/* Middle Columns */}
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-black uppercase tracking-[0.2em] mb-8 text-cyan-500 italic">Explore</h3>
-            <ul className="space-y-4 text-sm font-bold text-slate-400">
+            <h3 className="mb-6 text-xs font-bold uppercase tracking-[0.16em] text-cyan-300">Explore</h3>
+            <ul className="space-y-3 text-sm font-medium text-slate-300">
               {[
                 ['Home', '/'],
                 ['About', '/#about'],
@@ -66,8 +66,8 @@ const Footer = () => {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-black uppercase tracking-[0.2em] mb-8 text-cyan-500 italic">Specialties</h3>
-            <ul className="space-y-4 text-sm font-medium text-slate-400">
+            <h3 className="mb-6 text-xs font-bold uppercase tracking-[0.16em] text-cyan-300">Specialties</h3>
+            <ul className="space-y-3 text-sm font-medium text-slate-300">
               {['Design and build', 'Renovation and repair', 'Interior design', 'Architectural and structural design'].map((service) => (
                 <li key={service}>
                   <a href="/#ourservices" className="transition-colors hover:text-white">{service}</a>
@@ -78,24 +78,24 @@ const Footer = () => {
 
           {/* Contact Column */}
           <div className="space-y-6 lg:col-span-2">
-            <h3 className="text-sm font-black uppercase tracking-[0.2em] text-cyan-500 italic">Contact</h3>
+            <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-300">Contact</h3>
             <div className="space-y-5">
               <div className="flex items-start gap-4">
                 <IoLocationSharp className="text-cyan-500 text-xl mt-0.5" />
-                <a href="https://maps.google.com/?q=27.672000,85.344944" target="_blank" rel="noopener noreferrer" className="text-slate-400 text-sm font-medium transition-colors hover:text-white">
+                <a href="https://maps.google.com/?q=27.672000,85.344944" target="_blank" rel="noopener noreferrer" className="text-slate-300 text-sm font-medium transition-colors hover:text-white">
                   Balkumari,<br />Kathmandu, Nepal
                 </a>
               </div>
               <div className="flex items-start gap-4">
                 <FaPhone className="text-cyan-500 text-lg mt-0.5" />
-                <div className="flex flex-col gap-1 text-slate-400 text-sm font-medium">
+                <div className="flex flex-col gap-1 text-slate-300 text-sm font-medium">
                   <a href="tel:+9779709848068" className="transition-colors hover:text-white">+977 9709848068</a>
                   <a href="tel:+9779861281739" className="transition-colors hover:text-white">+977 9861281739</a>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <FaEnvelope className="mt-0.5 text-cyan-500" />
-                <a href="mailto:homebizzeng@gmail.com" className="break-all text-sm font-medium text-slate-400 transition-colors hover:text-white">
+                <a href="mailto:homebizzeng@gmail.com" className="break-all text-sm font-medium text-slate-300 transition-colors hover:text-white">
                   homebizzeng@gmail.com
                 </a>
               </div>
@@ -105,8 +105,8 @@ const Footer = () => {
           <div className="md:col-span-2 lg:col-span-3">
             <div className="mb-4 flex items-center justify-between gap-4">
               <div>
-                <h3 className="text-sm font-black uppercase tracking-[0.2em] text-cyan-500 italic">Find us</h3>
-                <p className="mt-2 text-sm text-slate-400">Balkumari, Kathmandu, Nepal</p>
+                <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-300">Find us</h3>
+                <p className="mt-2 text-sm text-slate-300">Balkumari, Kathmandu, Nepal</p>
               </div>
               <a
                 href="https://maps.google.com/?q=27.672000,85.344944"

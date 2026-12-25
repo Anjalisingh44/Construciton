@@ -56,15 +56,15 @@ const Contactus = () => {
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
             <div className="mb-8">
-              <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-700">
+              <p className="section-eyebrow mb-4 flex items-center gap-3">
                 <span className="h-px w-8 bg-cyan-700" />
                 Start a conversation
               </p>
-              <h2 className="text-3xl font-semibold leading-tight tracking-tight text-slate-900 md:text-5xl">
+              <h2 className="section-heading">
                 Let&apos;s plan your
                 <span className="block text-cyan-700">next project.</span>
               </h2>
-              <p className="mt-5 max-w-xl text-base leading-7 text-slate-600">
+              <p className="section-copy mt-5 max-w-xl">
                 Tell us what you are looking to build. Our team can help you take the next step, from early design questions to project delivery.
               </p>
             </div>
