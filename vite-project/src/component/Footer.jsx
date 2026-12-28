@@ -5,6 +5,7 @@ import {
 } from 'react-icons/fa';
 import logo from '../assets/logo.png'
 import { IoLocationSharp } from "react-icons/io5";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -49,17 +50,18 @@ const Footer = () => {
             <ul className="space-y-3 text-sm font-medium text-slate-300">
               {[
                 ['Home', '/'],
-                ['About', '/#about'],
-                ['Services', '/#ourservices'],
-                ['Projects', '/#projects'],
-                ['Team', '/#Team'],
-                ['Contact', '/#contact']
+                ['About', '/about'],
+                ['Services', '/services'],
+                ['Projects', '/projects'],
+                ['Team', '/team'],
+                ['Contact', '/contact'],
+                ['FAQ', '/faq']
               ].map(([label, href]) => (
                 <li key={label}>
-                  <a href={href} className="hover:text-white transition-colors flex items-center group">
+                  <Link to={href} className="hover:text-white transition-colors flex items-center group">
                     <span className="w-0 group-hover:w-3 h-px bg-cyan-500 mr-0 group-hover:mr-2 transition-all duration-300"></span>
                     {label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -70,7 +72,7 @@ const Footer = () => {
             <ul className="space-y-3 text-sm font-medium text-slate-300">
               {['Design and build', 'Renovation and repair', 'Interior design', 'Architectural and structural design'].map((service) => (
                 <li key={service}>
-                  <a href="/#ourservices" className="transition-colors hover:text-white">{service}</a>
+                  <Link to="/services" className="transition-colors hover:text-white">{service}</Link>
                 </li>
               ))}
             </ul>

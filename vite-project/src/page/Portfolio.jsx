@@ -98,7 +98,7 @@ const findProject = (projects, id) => {
     return projects[projectIndex] || staticProjects[projectIndex];
 };
 
-const Portfolio = ({ id: staticId }) => {
+const Portfolio = ({ id: staticId, compact = false }) => {
     const navigate = useNavigate();
     const { id: paramId } = useParams();
     const [projects, setProjects] = useState([]);
@@ -145,7 +145,7 @@ const Portfolio = ({ id: staticId }) => {
     }
 
     return (
-        <div className="min-h-screen bg-white pb-20 pt-[120px]">
+        <div className={`min-h-screen bg-white pb-20 ${compact ? '' : 'pt-[120px]'}`}>
             <div className="mx-auto max-w-[1600px] px-5 md:px-8 xl:px-12">
                 <button
                     onClick={() => navigate('/')}

@@ -1,8 +1,17 @@
 import React from 'react'
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
+import { useEffect } from 'react'
 import Navbar from './component/Navbar'
 import Home from './page/Home'
 import Portfolio from './page/Portfolio'
+import {
+  AboutPage,
+  ServicesPage,
+  ProjectsPage,
+  TeamPage,
+  ContactPage,
+  FaqPage,
+} from './page/InformationPages'
 import Footer from './component/Footer'
 import WhatsAppChat from './component/WhatsAppChat'
 import Login from './page/Admin/Login'
@@ -18,12 +27,22 @@ const App = () => {
   const location = useLocation();
   const isAdminPage = location.pathname.startsWith('/admin') || location.pathname === '/login';
 
+  useEffect(() => {
+    if (!location.hash) window.scrollTo(0, 0);
+  }, [location.hash, location.pathname]);
+
   return (
     <div className="bg-white min-h-screen">
       {!isAdminPage && <Navbar />}
       {!isAdminPage && <WhatsAppChat />}
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+        <Route path="/team" element={<TeamPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/faq" element={<FaqPage />} />
         <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/portfolio/:id" element={<Portfolio />} />
         <Route path="/design" element={<Portfolio id="1" />} />

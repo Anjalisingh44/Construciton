@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { HashLink } from 'react-router-hash-link';
+import { Link } from 'react-router-dom';
 import aboutImg from '../assets/homebizz1.jpeg';
 
 const About = () => {
@@ -59,11 +59,11 @@ const About = () => {
               ))}
             </div>
 
-            <HashLink smooth to="#ourservices">
+            <Link to="/services">
               <span className="inline-flex min-h-12 items-center gap-3 bg-cyan-700 px-7 text-sm font-bold text-white transition-colors hover:bg-cyan-600">
                 Discover our services <span aria-hidden="true">→</span>
               </span>
-            </HashLink>
+            </Link>
           </motion.div>
         </div>
       </div>

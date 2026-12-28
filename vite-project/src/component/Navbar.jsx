@@ -9,7 +9,7 @@ import {
   FaInstagram,
   FaTiktok
 } from 'react-icons/fa';
-import { HashLink } from 'react-router-hash-link';
+import { Link, NavLink } from 'react-router-dom';
 
 const Navbar = () => {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -19,13 +19,13 @@ const Navbar = () => {
   };
 
   const navLinks = [
-    { label: 'Home', href: '/#home' },
-    { label: 'About', href: '/#about' },
-    { label: 'Services', href: '/#ourservices' },
-    { label: 'Projects', href: '/#projects' },
-    { label: 'Team', href: '/#Team' },
-    { label: 'Contact', href: '/#contact' },
-    { label: 'FAQ', href: '/#faq' },
+    { label: 'Home', href: '/' },
+    { label: 'About', href: '/about' },
+    { label: 'Services', href: '/services' },
+    { label: 'Projects', href: '/projects' },
+    { label: 'Team', href: '/team' },
+    { label: 'Contact', href: '/contact' },
+    { label: 'FAQ', href: '/faq' },
   ];
 
   return (
@@ -62,34 +62,33 @@ const Navbar = () => {
 
       {/* Main Navbar */}
       <nav className="flex h-[70px] items-center justify-between px-5 md:px-8 xl:px-12">
-        <HashLink smooth to="/#home" aria-label="Homebizz Engineering home" className="flex h-[45px] w-[120px] items-center">
+        <Link to="/" aria-label="Homebizz Engineering home" className="flex h-[45px] w-[120px] items-center">
           <img src={logo} alt="Homebizz Engineering" className="h-auto w-[100px]" />
-        </HashLink>
+        </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden flex-1 items-center justify-center gap-4 lg:flex xl:gap-7">
+        <div className="hidden flex-1 items-center justify-center gap-1 lg:flex xl:gap-2">
           {navLinks.map((link, idx) => (
-            <HashLink
+            <NavLink
               key={idx}
-              smooth
               to={link.href}
-              className="group relative"
+              end={link.href === '/'}
+              className={({ isActive }) => `flex min-h-10 items-center rounded-full px-3 text-[15px] font-semibold tracking-[0.01em] transition-colors duration-200 ${
+                isActive
+                  ? 'bg-cyan-50 text-cyan-800'
+                  : 'text-slate-700 hover:bg-slate-50 hover:text-cyan-800'
+              }`}
             >
-              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-700 transition-colors duration-300 group-hover:text-cyan-800">
-                {link.label}
-              </span>
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-500 transition-all duration-500 group-hover:w-full"></span>
-              {/* Subtle Dot Indicator for high-end feel */}
-              <span className="absolute -top-1 -right-1 w-1 h-1 bg-cyan-400 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-500 scale-0 group-hover:scale-100"></span>
-            </HashLink>
+              {link.label}
+            </NavLink>
           ))}
         </div>
 
         {/* Desktop CTA */}
         <div className="hidden lg:block">
-          <HashLink smooth to="/#contact" className="btn-cyan-elegant !min-h-11 !px-5 !text-xs uppercase tracking-[0.1em]">
+          <Link to="/contact" className="btn-cyan-elegant !min-h-11 !px-5 !text-xs uppercase tracking-[0.1em]">
             Contact Us
-          </HashLink>
+          </Link>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -108,21 +107,30 @@ const Navbar = () => {
 
       {/* Mobile Menu Dropdown */}
       <div className={`overflow-hidden transition-all duration-500 lg:hidden bg-white/95 backdrop-blur-xl ${isMobileMenuOpen ? 'max-h-screen border-t' : 'max-h-0'}`}>
-        <div className="p-8 flex flex-col gap-6 text-center">
+        <div className="flex flex-col gap-1 p-5">
           {navLinks.map((link, idx) => (
-            <HashLink
+            <NavLink
               key={idx}
-              smooth
               to={link.href}
+              end={link.href === '/'}
               onClick={handleLinkClick}
-              className="text-lg font-black text-slate-800 hover:text-cyan-600 transition-colors uppercase tracking-[0.05em]"
+              className={({ isActive }) => `flex min-h-12 items-center justify-between border-l-2 px-4 text-left text-base font-semibold transition-colors ${
+                isActive
+                  ? 'border-cyan-700 bg-cyan-50 text-cyan-800'
+                  : 'border-transparent text-slate-700 hover:bg-slate-50 hover:text-cyan-800'
+              }`}
             >
-              {link.label}
-            </HashLink>
+              {({ isActive }) => (
+                <>
+                  {link.label}
+                  {isActive && <span aria-hidden="true" className="text-cyan-700">→</span>}
+                </>
+              )}
+            </NavLink>
           ))}
-          <HashLink smooth to="/#contact" onClick={handleLinkClick} className="btn-cyan-elegant w-full !py-4 uppercase tracking-[0.12em]">
+          <Link to="/contact" onClick={handleLinkClick} className="btn-cyan-elegant w-full !py-4 uppercase tracking-[0.12em]">
             Get Started
-          </HashLink>
+          </Link>
         </div>
       </div>
     </header>

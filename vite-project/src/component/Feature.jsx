@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import { ArrowRight } from "lucide-react";
-import { HashLink } from "react-router-hash-link";
+import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import constructionSite from "../assets/hero-bg-new.png";
 
@@ -89,13 +89,12 @@ const Feature = () => {
           className="mt-10 flex flex-col gap-4 border-t border-slate-300 pt-6 sm:flex-row sm:items-center sm:justify-between"
         >
           <p className="text-sm text-slate-700">Planning a build, renovation, or design project?</p>
-          <HashLink
-            smooth
-            to="/#contact"
+          <Link
+            to="/contact"
             className="inline-flex items-center gap-3 text-sm font-semibold text-cyan-800 transition-colors hover:text-cyan-950"
           >
             Talk to our team <ArrowRight className="h-4 w-4" />
-          </HashLink>
+          </Link>
         </motion.div>
       </div>
     </section>
